@@ -1,34 +1,60 @@
-# GTM Demo Project
+# GTM Tracking Demo
 
-Google Tag Manager demo project with just 3 events.
+A hands-on demonstration of Google Tag Manager implementation for performance marketing tracking.
+
+## Live Demo
+
+[https://robertofernandezmartinez.github.io/gtm-demo](https://robertofernandezmartinez.github.io/gtm-demo)
+
+## GTM Container
+
+GTM-W5GW93M6
+
+## What This Project Demonstrates
+
+A static landing page with three GTM tracking events configured and verified via Tag Assistant:
+
+### Event 1: Pageview Tracking
+- **Tag:** `pageview_tracking` (Custom HTML)
+- **Trigger:** All Pages
+- **Purpose:** Track every page visit and push page URL and title to the dataLayer
+- **dataLayer event:** `page_view`
+
+### Event 2: CTA Click Tracking
+- **Tag:** `click_cta_button` (Custom HTML)
+- **Trigger:** Click on element with ID `cta-button`
+- **Purpose:** Track when a user clicks the main conversion button
+- **Variable used:** Click ID (built-in GTM variable)
+
+### Event 3: Conversion Tracking
+- **Tag:** `conversion_thank_you_page` (Custom HTML)
+- **Trigger:** Page Path contains `thank`
+- **Purpose:** Fire a conversion event when the user reaches the thank-you page after form submission
+- **dataLayer event:** `conversion` with `conversion_type: form_submit`
+
+## Why GTM
+
+Google Tag Manager allows you to manage all tracking pixels and scripts from a single interface without modifying the web codebase on every change. Key benefits:
+
+- Install Meta, Google Ads, TikTok pixels without touching the code
+- Configure conversion events with specific triggers
+- Version control and rollback — every change is versioned
+- Separate marketing work from development work
+- Preview and debug events before publishing via Tag Assistant
+
+## The dataLayer
+
+The dataLayer is the communication channel between the website and GTM. Using `dataLayer.push()` you send structured data to GTM that can be used in tags and triggers — for example, passing conversion type, transaction value, or user properties to ad platforms.
 
 ## Stack
-- Google Tag Manager (GTM-XXXXXXX)
-- HTML estático
 
-## Eventos implementados
+- Google Tag Manager (GTM-W5GW93M6)
+- Static HTML — GitHub Pages
+- Tag Assistant for verification
 
-### 1. Pageview
-- Trigger: All Pages
-- Propósito: Registrar cada visita a cualquier página
+## Testing
 
-### 2. Click en CTA
-- Trigger: Click en botón #cta-button
-- Propósito: Trackear clicks en el botón principal de conversión
-
-### 3. Conversión — Thank you page
-- Trigger: Page URL contains 'gracias'
-- Propósito: Registrar cuando el usuario completa el formulario y llega a la página de confirmación
-- Incluye dataLayer.push con conversion_type
-
-## Por qué GTM
-
-GTM permite gestionar todos los pixels y scripts de tracking desde una interfaz centralizada, sin modificar el código de la web cada vez. Esencial para:
-- Instalar pixels de Meta, Google Ads, TikTok sin tocar el código
-- Configurar eventos de conversión específicos
-- Gestionar versiones y hacer rollback si algo falla
-- Separar el trabajo de marketing del de desarrollo
-
-## dataLayer
-
-El dataLayer es el canal de comunicación entre la web y GTM. Con dataLayer.push() mandas información estructurada a GTM que puede usarse en tags y triggers.
+All three events verified via GTM Preview Mode and Tag Assistant:
+- `pageview_tracking` — fires on every page load ✅
+- `click_cta_button` — fires on Buy Now button click ✅  
+- `conversion_thank_you_page` — fires on thank-you page arrival ✅
